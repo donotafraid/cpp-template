@@ -7,6 +7,10 @@ BUILD_DIR="${BUILD_DIR:-build/dev}"
 BUILD_TYPE="${BUILD_TYPE:-Debug}"
 JOBS="${JOBS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 2)}"
 
+# 确保不使用 libc++：清掉可能从外部继承的 libc++ 选项。
+# Clang 默认链接系统 libstdc++，与系统 Qt5 的 ABI 一致。
+unset CXXFLAGS LDFLAGS 2>/dev/null || true
+
 generator=()
 command -v ninja >/dev/null 2>&1 && generator=(-G Ninja)
 
